@@ -1,0 +1,1 @@
+export { TextSplit as default } from "./TextSplit";

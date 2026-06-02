@@ -1,0 +1,167 @@
+:root {
+    --primary-font: "Poppins", sans-serif;
+    --alt-font: "Dela Gothic One", sans-serif;
+
+    --color-primary: #E3000F;
+
+    --content-padding-x: clamp(25px, 5vw, 6rem);
+    --content-padding-y: calc(clamp(2.8rem, 5vw, 6rem) * 1.25);
+    --page-max-width: 1440px;
+
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in-expo: cubic-bezier(0.7, 0, 0.84, 0);
+    --transition-fast: 0.18s ease-out;
+
+
+    font-family: var(--primary-font);
+    font: 18px/145%;
+    color-scheme: light dark;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    @media (max-width: 1024px) {
+        font-size: 16px;
+    }
+}
+
+
+@import "tailwindcss";
+
+body {
+    position: relative;
+    text-decoration: none;
+    font-weight: 400;
+    line-height: 1.6;
+    overflow: hidden;
+    overflow-y: auto !important;
+    padding-right: 0 !important;
+}
+
+main {
+    position: relative;
+    width: 100%;
+    /* min-height: calc(100dvh - var(--header-space)); */
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+a {
+    text-decoration: none;
+    display: inline-block;
+    color: inherit;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid transparent !important;
+    outline-offset: 2px;
+}
+
+img,
+picture {
+    width: 100%;
+    height: auto;
+    user-select: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    margin: 0 0 0.6em;
+    padding: 0;
+    font-weight: 600;
+    font-family: var(--alt-font);
+    color: rgb(255, 255, 255);
+}
+
+b,
+strong {
+    font-weight: 600;
+}
+
+
+.main-wrapper {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+body.page-transition-end .main-wrapper {
+    overflow: visible;
+}
+
+
+[data-scroll-reveal] {
+    will-change: transform, opacity;
+}
+
+section {
+    width: 100%;
+    position: relative;
+    padding: var(--content-padding-y) var(--content-padding-x);
+    overflow: hidden;
+}
+
+.container {
+    width: 100% !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: auto;
+    max-width: var(--page-max-width) !important;
+}
+
+.parallax-container {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+}
+
+.parallax-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    transform-style: preserve-3d;
+    transform: translateZ(0);
+    will-change: transform;
+}
+
+.parallax-wrapper * {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.parallax-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.parallax-wrapper video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.fancybox__container {
+    --fancybox-bg: rgba(24, 24, 27, 0.692) !important;
+}

@@ -1,0 +1,297 @@
+[data-scroll-reveal="fade-up"],
+[data-scroll-reveal="fade-down"],
+[data-scroll-reveal="fade-left"],
+[data-scroll-reveal="fade-right"],
+[data-scroll-reveal="fade-in"],
+[data-scroll-reveal="clip-fade-up"]  {
+    position: relative;
+    opacity: 0;
+    transform: translateZ(0);
+    --easing: cubic-bezier(0.25, 0, 0.25, 1);
+}
+
+
+[data-scroll-reveal="fade-up"].is-inview {
+    animation: fade-up var(--scroll-reveal-duration, 1s) var(--easing) var(--scroll-reveal-delay, 0s) both;
+}
+
+[data-scroll-reveal="clip-fade-up"].is-inview {
+    animation: clip-fade-up 1s var(--easing) var(--scroll-reveal-delay, 0s) both;
+}
+
+[data-scroll-reveal="fade-down"].is-inview {
+    animation: fade-down var(--scroll-reveal-duration, 1s) var(--easing) var(--scroll-reveal-delay, 0s) both;
+}
+
+[data-scroll-reveal="fade-left"].is-inview {
+    animation: fade-left var(--scroll-reveal-duration, 1s) var(--easing) var(--scroll-reveal-delay, 0s) both;
+}
+
+[data-scroll-reveal="fade-right"].is-inview {
+    animation: fade-right var(--scroll-reveal-duration, 1s) var(--easing) var(--scroll-reveal-delay, 0s) both;
+}
+
+[data-scroll-reveal="fade-in"].is-inview {
+    animation: fade-in var(--scroll-reveal-duration, 1s) var(--easing) var(--scroll-reveal-delay, 0s) both;
+}
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translate3d(0, var(--scroll-reveal-offset, 20px), 0);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes clip-fade-up {
+    from {
+        opacity: 0;
+        clip-path: inset(0 0 100% 0);
+        transform: translate3d(0, var(--scroll-reveal-offset, 20px), 0);
+    }
+
+    to {
+        opacity: 1;
+        clip-path: inset(0 0 0% 0);
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes fade-down {
+    from {
+        opacity: 0;
+        transform: translate3d(0, calc(var(--scroll-reveal-offset, 20px) * -1), 0);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes fade-left {
+    from {
+        opacity: 0;
+        transform: translate3d(calc(var(--scroll-reveal-offset, 20px) * -1), 0, 0);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes fade-right {
+    from {
+        opacity: 0;
+        transform: translate3d(var(--scroll-reveal-offset, 20px), 0, 0);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 0, 0);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+[data-scroll-reveal="clip-reveal-around"],
+[data-scroll-reveal="clip-up"],
+[data-scroll-reveal="clip-down"],
+[data-scroll-reveal="clip-scale-in-upward"],
+[data-scroll-reveal="clip-scale-out-upward"],
+[data-scroll-reveal="clip-scale-out-downward"],
+[data-scroll-reveal="clip-scale-in-downward"] {
+    position: relative;
+    opacity: 0;
+    transform: translateZ(0);
+    --easing: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-scroll-reveal="clip-reveal-around"] p,
+[data-scroll-reveal="clip-up"] p,
+[data-scroll-reveal="clip-down"] p,
+[data-scroll-reveal="clip-scale-in-upward"] p,
+[data-scroll-reveal="clip-scale-out-upward"] p,
+[data-scroll-reveal="clip-scale-out-downward"] p,
+[data-scroll-reveal="clip-scale-in-downward"] p {
+    transform: translateZ(0);
+}
+
+
+[data-scroll-reveal="clip-reveal-around"].is-inview {
+    animation: clip-reveal-around var(--scroll-reveal-duration, 1s) var(--easing) var(--scroll-reveal-delay, 0s) both;
+}
+
+[data-scroll-reveal="clip-scale-out-downward"].is-inview {
+    animation: clip-scale-out-downward var(--scroll-reveal-duration, 1s) var(--easing) var(--scroll-reveal-delay, 0s) both;
+}
+
+[data-scroll-reveal="clip-scale-in-downward"].is-inview {
+    animation: clip-scale-in-downward var(--scroll-reveal-duration, 1s) var(--easing) var(--scroll-reveal-delay, 0s) both;
+}
+
+[data-scroll-reveal="clip-scale-in-upward"].is-inview {
+    animation: clip-scale-in-upward var(--scroll-reveal-duration, 1s) var(--easing) var(--scroll-reveal-delay, 0s) both;
+}
+
+[data-scroll-reveal="clip-scale-out-upward"].is-inview {
+    animation: clip-scale-out-upward var(--scroll-reveal-duration, 1s) var(--easing) var(--scroll-reveal-delay, 0s) both;
+}
+
+[data-scroll-reveal="clip-up"].is-inview {
+    animation: clip-up var(--scroll-reveal-duration, 1s) var(--easing) var(--scroll-reveal-delay, 0s) both;
+}
+
+[data-scroll-reveal="clip-down"].is-inview {
+    animation: clip-down var(--scroll-reveal-duration, 1s) var(--easing) var(--scroll-reveal-delay, 0s) both;
+}
+
+@keyframes clip-down {
+    from {
+        opacity: 0;
+        clip-path: inset(0 0 100% 0);
+    }
+
+    to {
+        opacity: 1;
+        clip-path: inset(0 0 0% 0);
+    }
+}
+
+@keyframes clip-up {
+    from {
+        opacity: 0;
+        clip-path: inset(100% 0 0 0);
+    }
+
+    to {
+        opacity: 1;
+        clip-path: inset(0% 0 0 0);
+    }
+}
+
+
+@keyframes clip-reveal-around {
+    from {
+        opacity: 0;
+        clip-path: inset(100%);
+        transform: translateZ(0);
+    }
+
+    to {
+        opacity: 1;
+        clip-path: inset(0%);
+        transform: translateZ(0);
+    }
+}
+
+@keyframes clip-scale-out-downward {
+    from {
+        opacity: 0;
+        clip-path: inset(0 0 100% 0);
+        transform: translateZ(0) scale(1.2);
+    }
+
+    to {
+        opacity: 1;
+        clip-path: inset(0 0 0% 0);
+        transform: translateZ(0) scale(1);
+    }
+}
+
+@keyframes clip-scale-in-downward {
+    from {
+        opacity: 0;
+        clip-path: inset(0 0 100% 0);
+        transform: translateZ(0) scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        clip-path: inset(0 0 0% 0);
+        transform: translateZ(0) scale(1);
+    }
+}
+
+@keyframes clip-scale-in-upward {
+    from {
+        opacity: 0;
+        clip-path: inset(100% 0 0 0);
+        transform: translateZ(0) scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        clip-path: inset(0% 0 0 0);
+        transform: translateZ(0) scale(1);
+    }
+}
+
+@keyframes clip-scale-out-upward {
+    from {
+        opacity: 0;
+        clip-path: inset(100% 0 0 0);
+        transform: translateZ(0) scale(1.2);
+    }
+
+    to {
+        opacity: 1;
+        clip-path: inset(0% 0 0 0);
+        transform: translateZ(0) scale(1);
+    }
+}
+
+[data-scroll-reveal="zoom-in"],
+[data-scroll-reveal="zoom-out"] {
+    position: relative;
+    opacity: 0;
+    transform: translateZ(0);
+}
+
+
+[data-scroll-reveal="zoom-in"].is-inview {
+    animation: zoom-in var(--scroll-reveal-duration, 1s) cubic-bezier(0.4, 1.4, 0.45, 1) var(--scroll-reveal-delay, 0s) both;
+}
+
+[data-scroll-reveal="zoom-out"].is-inview {
+    animation: zoom-out var(--scroll-reveal-duration, 1s) cubic-bezier(0, 0.55, 0.45, 1) var(--scroll-reveal-delay, 0s) both;
+}
+
+@keyframes zoom-in {
+    from {
+        opacity: 0;
+        transform: translateZ(0) scale(0);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateZ(0) scale(1);
+    }
+}
+
+@keyframes zoom-out {
+    from {
+        opacity: 0;
+        transform: translateZ(0) scale(1.2);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateZ(0) scale(1);
+    }
+}
